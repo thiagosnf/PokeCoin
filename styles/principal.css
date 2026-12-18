@@ -1,8 +1,12 @@
+/* Rodapé sempre no fim da tela, mesmo com pouco conteúdo */
 body {
-    min-width: 360px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
 .principal {
+    flex: 1;
     color: var(--preto);
     font-family: var(--fonte-secundaria);
     font-style: medium;
@@ -16,6 +20,20 @@ body {
 
 .valor_dolar, .valor_euro {
     font-size: 1.2rem;
+    padding: 0 1rem;
+}
+
+/* Aviso de erro */
+.aviso {
+    background: var(--branco);
+    border: 2px solid var(--laranja-claro);
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-family: var(--fonte-terciaria);
+    font-size: .9rem;
+    margin: .6rem auto;
+    padding: .6rem;
+    width: var(--largura-caixa);
 }
 
 .pokemon_valor {
@@ -25,8 +43,15 @@ body {
 
 .pokemon_img {
     height: 14rem;
+    max-width: 100%;
+    object-fit: contain;
     filter: drop-shadow(.6rem .6rem .6rem rgba(0, 0, 0, .6));
     padding: .1rem;
+}
+
+/* Esconde a imagem até o primeiro Pokémon carregar (mantém o espaço) */
+.pokemon_img:not([src]) {
+    visibility: hidden;
 }
 
 .medidas {
@@ -55,14 +80,19 @@ body {
     background: var(--vermelho-degrade-caixas);
     border: 2px solid var(--preto);
     border-radius: 12px;
-    height: 5rem;
-    width: 20rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 6rem;
+    width: var(--largura-caixa);
     margin: 1rem auto;
     padding: .5rem 0;
 }
 
 .pokemon_tipo {
     height: 5rem;
+    max-width: 40%;
     border-radius: 50%;
     margin: 0 .5rem;
     transition: filter 1s;
@@ -81,8 +111,9 @@ body {
     background: var(--vermelho-degrade-caixas);
     border: 2px solid var(--preto);
     border-radius: 12px;
+    box-sizing: border-box;
     height: auto;
-    width: 20rem;
+    width: var(--largura-caixa);
     margin: 1rem auto;
 }
 
@@ -96,6 +127,7 @@ body {
 
 .habilidades_naturais {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
 }
 
@@ -111,9 +143,10 @@ body {
     background: var(--vermelho-degrade-caixas);
     border: 2px solid var(--preto);
     border-radius: 12px;
+    box-sizing: border-box;
     height: auto;
     margin: 1rem auto;
-    width: 20rem;
+    width: var(--largura-caixa);
     font: var(--fonte-secundaria);
     font-size: 1rem;
     padding: .5rem 0;
@@ -135,12 +168,67 @@ body {
     text-align: end;
 }
 
+/* Tablet e computador: Pokémon de um lado, dados do outro */
+@media screen and (min-width: 768px) {
+    .pokemon {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 1rem;
+        margin: 0 auto;
+        max-width: 64rem;
+        padding: 2rem 1rem;
+    }
+
+    .pokemon_img {
+        height: 18rem;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .pokemon {
+        --largura-caixa: min(26rem, calc(100% - 2rem));
+        gap: 2rem;
+        padding: 3rem 2rem;
+    }
+
+    .valor_dolar, .valor_euro {
+        font-size: 1.6rem;
+    }
+
+    .pokemon_valor {
+        font-size: 1.2rem;
+    }
+
+    .pokemon_img {
+        height: 24rem;
+    }
+
+    .medidas {
+        font-size: .8rem;
+    }
+
+    .pokemon_nome {
+        font-size: 2.4rem;
+    }
+
+    .stats_caixa {
+        font-size: 1.1rem;
+    }
+}
+
 /* Modo noturno */
 .dark .principal {
     color: var(--branco);
     font-family: var(--fonte-secundaria);
     background-image: url(../img/padraoEscuro.png);
 
+}
+
+.dark .aviso {
+    background: var(--preto);
+    border-color: var(--bordaModoDark);
+    color: var(--branco);
 }
 
 .dark .tipo, .dark .habilidades_caixa, .dark .stats_caixa {

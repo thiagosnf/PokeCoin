@@ -20,8 +20,10 @@
     --vermelho-degrade-rodape: linear-gradient(0deg, rgba(254, 44, 90, 1) 0%, rgba(246, 81, 61, 1) 100%);
     --azul-degrade: linear-gradient(0deg, rgba(47, 110, 245, 1) 0%, rgba(44, 35, 134, 1) 100%);
     --azul-degrade-rodape: linear-gradient(0deg, rgba(44, 35, 134, 1) 0%, rgba(47, 110, 245, 1) 100%);
+    /* Largura das caixas (tipos, habilidades e atributos) */
+    --largura-caixa: min(20rem, calc(100% - 2rem));
     /* Fontes */
-    --fonte-principal: "Roboto Condensed";
-    --fonte-secundaria: "Hind Siliguri";
-    --fonte-terciaria: "Nunito Sans";
+    --fonte-principal: "Roboto Condensed", sans-serif;
+    --fonte-secundaria: "Hind Siliguri", sans-serif;
+    --fonte-terciaria: "Nunito Sans", sans-serif;
 }
